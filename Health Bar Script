@@ -1,0 +1,21 @@
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid: Humanoid = character:WaitForChild("Humanoid")
+
+local healthBar = script.Parent:WaitForChild("HealthBar") -- change the names as you please
+local healthLabel = script.Parent:WaitForChild("HealthLabel") -- change the names as you please
+
+function updateHealthBar()
+	
+	--gets health
+	local health = humanoid.Health
+	
+	--update the health bar and label
+	healthBar.Size = UDim2.new(health/humanoid.MaxHealth,0,1,0)
+	healthLabel.Text = math.round(health)
+	
+end
+
+humanoid:GetPropertyChangedSignal("Health"):Connect(updateHealthBar)
+
+updateHealthBar()
